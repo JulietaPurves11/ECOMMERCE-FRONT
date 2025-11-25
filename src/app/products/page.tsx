@@ -3,7 +3,7 @@ import { IProduct } from "@/interfaces/IProduct";
 
 
 async function getProducts(): Promise<IProduct[]> {
-  const res = await fetch("http://localhost:3001/products", {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/products`, {
     cache: "no-store",
   });
 

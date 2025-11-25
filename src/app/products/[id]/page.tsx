@@ -14,7 +14,7 @@ function getErrorMessage(error: unknown): string {
 }
 
 async function getProductById(id: string): Promise<IProduct> {
-  const url = `http://localhost:3001/products/${id}`;
+  const url = `${process.env.NEXT_PUBLIC_BACKEND_URL}/products/${id}`;
   const res = await fetch(url, { cache: "no-store" });
 
   if (!res.ok) {

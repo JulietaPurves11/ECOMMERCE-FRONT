@@ -49,7 +49,7 @@ export default function CartPage() {
     try {
     const ids = cart.map(p => p.id);
 
-    const res = await fetch("http://localhost:3001/orders", {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/orders`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -66,6 +66,7 @@ export default function CartPage() {
     alert("Hubo un problema al procesar tu compra.");
   }
   console.log(token)
+
 };
 
 

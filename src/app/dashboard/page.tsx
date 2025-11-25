@@ -31,20 +31,27 @@ export default function Dashboard() {
     }
 
     const fetchOrders = async () => {
+      console.log("TOKEN DESDE DASHBOARD:", token);
       try {
-        const res = await fetch("http://localhost:3001/users/orders", {
-          headers: {
-            Authorization: token!,
-          },
-          
-        });
+        const res = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/users/orders`, {
+            method: "GET",
+            headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+            },
+          }
+        );
 
-        if (!res.ok) throw new Error("Error al obtener órdenes");
+        if (!res.ok) {
+          const errorText = await res.text();
+          console.log("ERROR RAW:", errorText);
+          throw new Error("Error al obtener las órdenes");
+        }
 
         const data: Order[] = await res.json();
         setOrders(data);
       } catch (err) {
-        console.error(err);
+        console.error("Error:", err);
       } finally {
         setLoadingOrders(false);
       }
@@ -56,6 +63,7 @@ export default function Dashboard() {
   if (!isAuthenticated) {
     return <p className="text-center mt-10">Redirigiendo...</p>;
   }
+
 
   return (
     <main className="min-h-screen bg-pink text-bg-dark flex flex-col items-center py-12">
